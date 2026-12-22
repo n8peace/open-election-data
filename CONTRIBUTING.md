@@ -53,7 +53,7 @@ Keep pull requests small, and add a test for anything that touches the agreement
 
 ## Neutrality
 
-Contributors of every political view are welcome, and so is every view in the research, as long as it's sourced. Pull requests that push a side (loaded wording, cherry-picked sources, researching only one candidate) will be closed. Pull requests from people get an automatic bias review from three AI models at different companies when they're opened (automatic dependency updates don't); a concern counts only when two agree. See the [code of conduct](CODE_OF_CONDUCT.md), and report security problems privately ([SECURITY.md](SECURITY.md)).
+Contributors of every political view are welcome, and so is every view in the research, as long as it's sourced. Pull requests that push a side (loaded wording, cherry-picked sources, researching only one candidate) will be closed. The automatic bias review by three AI models is paused, because GitHub now blocks the way it was started. Until it's back, please check your own wording for bias before you open a pull request. See the [code of conduct](CODE_OF_CONDUCT.md), and report security problems privately ([SECURITY.md](SECURITY.md)).
 
 ## License
 

@@ -16,4 +16,4 @@
 - [ ] Matching stays deterministic, with no AI in the matching path.
 
 
-An automatic bias review will comment on this pull request. If it flags something you think is wrong, reply there and explain why.
+The automatic bias review is paused right now, so please check your own wording for loaded language and one-sided logic.

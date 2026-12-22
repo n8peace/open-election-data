@@ -73,7 +73,7 @@ In the data, `stances` holds a candidate's positions, `toward` is the side they 
 - **No guessing.** Not finding a source never counts as a vote. No agreement means the issue stays blank.
 - **Never from party.** Positions come only from what a candidate said or did, never from their party, endorsements or what similar candidates believe.
 - **Measures** are read from their official text: three models vote on which side a Yes vote moves each issue, and a No vote gets the opposite side.
-- **Checked for bias.** Three models from different companies review pull requests from people for loaded wording and one-sided logic (automatic dependency updates don't get this review), and tests require that both sides of every issue are treated the same.
+- **Checked for bias.** Tests require that both sides of every issue are treated the same. A second check, where three models from different companies review pull requests for loaded wording and one-sided logic, ran until November 2026. It's paused, because GitHub now blocks the way it was started.
 - **Corrections are public.** Anyone can report a claim; fresh agents recheck it, and the fix is published here.
 
 The issue wording is in [lib/issues.ts](lib/issues.ts) and the agreement rules are in [lib/research/consensus.ts](lib/research/consensus.ts).
