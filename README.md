@@ -8,15 +8,35 @@
 
 </div>
 
-Candidates and ballot measures for the Nov 3, 2026 U.S. election, each placed on the same 18 issues (taxes, housing, abortion, guns, immigration and more). Every position names a side of the issue, how strongly, a one-sentence summary, an exact quote and the page it came from.
+Where candidates and ballot measures in the Nov 3, 2026 U.S. election stood on the same 18 issues (taxes, housing, abortion, guns, immigration, and more). Every position names a side of the issue, how strongly, a one-sentence summary, an exact quote, and the page it came from.
 
-**Coverage:** every race in California, plus U.S. House and Senate races in all 50 states ([live count](https://n8peace.github.io/open-election-data/v1/index.json)). Research updates several times a day until Election Day.
+For reporters, researchers, teachers, and anyone building a voting tool.
 
-It's a free, open dataset of where candidates stand, with a checkable quote behind every position, built in the open.
+**Coverage:** every race in California, plus U.S. House and Senate races in all 50 states ([live count](https://n8peace.github.io/open-election-data/v1/index.json)). About 1 in 6 candidates and measure choices has no positions (Dec 22, 2026).
+
+**Status:** that election is over. The data stays up as a record of what candidates said before the vote, and a nightly job still rechecks the quotes.
 
 ## Use the data
 
 A free, static API, rebuilt on every change. No key, no sign-up.
+
+Who wanted what on energy in one California House race? With [jq](https://jqlang.org) installed, run:
+
+```bash
+curl -s https://n8peace.github.io/open-election-data/v1/contests/u-s-representative-ca-district-19.json \
+  | jq -r '.contest.choices[] | select(.stances.energy) | "\(.name): \(.stances.energy.toward)\n  \"\(.stances.energy.quote)\"\n  \(.stances.energy.sourceUrl)"'
+```
+
+```text
+Jimmy Panetta: faster emissions cuts
+  "Climate change is real, it is urgent, and it demands action."
+  https://panetta.house.gov/issues/environment
+Peter Coe Verbica: cheaper energy
+  "Request EPA waivers to allow broader gasoline availability"
+  https://www.prnewswire.com/news-releases/united-states-congressional-candidate-peter-coe-verbica-unveils-25-point-federal-plan-to-help-make-california-affordable-again-302480699.html
+```
+
+More to fetch:
 
 ```bash
 # The races for one district (here, California's 10th congressional district)
@@ -36,6 +56,15 @@ curl -s https://n8peace.github.io/open-election-data/v1/all.json
 | `/schema.json` | JSON Schema for a contest |
 
 District keys follow U.S. Census districts: `ca/state`, `ca/cd-10` (U.S. House), `ca/sldu-9` (state senate), `ca/sldl-15` (state house or assembly), `ca/county-contra-costa`, `ca/place-oakland`, `ca/school-mount-diablo-unified`. The raw files are in [data/positions](data/positions).
+
+<details>
+<summary>The 18 issues</summary>
+
+Taxes & services, wages & workers, trade & tariffs, debt & retirement, housing, schools, getting around, policing, criminal sentencing, immigration, guns, abortion, gender identity in sports and schools, marijuana, health care, energy & climate, voting rules, and how judges read the law. Each one is worded as two sides in [lib/issues.ts](lib/issues.ts).
+
+</details>
+
+In the data, `stances` holds a candidate's positions, `toward` is the side they lean to, `strength` is `lean` or `strong`, and `agreement` is how many research agents agreed.
 
 ## How it's researched
 
@@ -60,7 +89,7 @@ Good work is already out there, and this project learns from it:
 - **[FEC](https://api.open.fec.gov/developers/)** and **[OpenSecrets](https://www.opensecrets.org/open-data/api-documentation)** cover campaign money.
 - **[coldix/elections](https://github.com/coldix/elections)** does sourced, open candidate positions for Australian elections.
 
-This project adds a free, open dataset of where candidates stand, with a checkable quote behind every position: every candidate on the same issues, free for anyone to reuse.
+This project adds a free, open dataset of where candidates stand, with a checkable quote behind every position: every covered race on the same issues, free for anyone to reuse.
 
 ## Research with your own AI plan
 
