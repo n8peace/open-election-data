@@ -73,8 +73,21 @@ export async function fetchSource(url: string): Promise<Source> {
   return { url, text: (type.includes('html') ? htmlToText(body) : body).slice(0, MAX_SOURCE_CHARS) };
 }
 
-const norm = (s: string) =>
-  s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
+function decodeEntities(s: string): string {
+  const named: Record<string, string> = {
+    amp: '&', apos: "'", quot: '"', nbsp: ' ',
+    lsquo: "'", rsquo: "'", ldquo: '"', rdquo: '"',
+  };
+  return s
+    .replace(/&#(x[0-9a-f]+|\d+);?/gi, (entity, value: string) => {
+      const point = Number.parseInt(value.replace(/^x/i, ''), /^x/i.test(value) ? 16 : 10);
+      return Number.isSafeInteger(point) && point >= 0 && point <= 0x10ffff ? String.fromCodePoint(point) : entity;
+    })
+    .replace(/&([a-z]+);/gi, (entity, name: string) => named[name.toLowerCase()] ?? entity);
+}
+
+const norm = (s: string) => decodeEntities(s)
+  .toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
 
 /** True when the quote appears word-for-word (ignoring case, spacing and curly quotes) in that source. */
 export function quoteIsInSource(quote: string, sourceUrl: string, sources: Source[]): boolean {
