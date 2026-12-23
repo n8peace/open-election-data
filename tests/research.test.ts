@@ -53,6 +53,11 @@ describe('research quote check', () => {
   it('rejects quotes too short to prove anything', () => {
     expect(quoteIsInSource('voted', 'https://a.test', sources)).toBe(false);
   });
+  it('decodes entities and non-breaking spaces without changing words', () => {
+    const entitySources = [{ url: 'https://a.test', text: 'We’ll protect every voter\u00a0in this election.' }];
+    expect(quoteIsInSource('We&#8217;ll protect every voter&nbsp;in this election.', 'https://a.test', entitySources)).toBe(true);
+    expect(quoteIsInSource('We&#8217;ll protect every ballot&nbsp;in this election.', 'https://a.test', entitySources)).toBe(false);
+  });
 });
 
 describe('sides, not signs', () => {
