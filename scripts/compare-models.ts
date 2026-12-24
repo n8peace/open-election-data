@@ -14,7 +14,7 @@ async function main() {
   const cases = [];
   for (const f of FILES) {
     const d = PositionsFileSchema.parse(JSON.parse(await readFile(path.join(POSITIONS_DIR, f), 'utf8')));
-    for (const c of d.choices) cases.push({ office: [d.office, d.district].filter(Boolean).join(', '), issues: d.issues as IssueId[], name: c.name, approved: c.stances });
+    for (const c of d.choices) cases.push({ office: [d.office, d.district].filter(Boolean).join(', '), issues: (d.issues as IssueId[]).filter((id) => !c.held?.[id]), name: c.name, approved: c.stances });
   }
   for (const m of models) {
     process.env.RESEARCH_MODELS = m;
