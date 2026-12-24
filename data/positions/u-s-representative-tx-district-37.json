@@ -25,15 +25,6 @@
       "name": "Greg Casar",
       "party": "DEM",
       "stances": {
-        "tax": {
-          "toward": "more services",
-          "strength": "strong",
-          "text": "Casar says the ultra-rich should pay more in taxes to support schools, roads, and community services.",
-          "quote": "Congress must ensure that the ultra rich pay their fair share in taxes and contribute to the schools, roads, and community services that we all use.",
-          "sourceUrl": "https://casar.house.gov/issues",
-          "agreement": "3/3",
-          "voice": "own"
-        },
         "wages": {
           "toward": "higher wage floors",
           "strength": "strong",
@@ -88,15 +79,6 @@
           "agreement": "3/3",
           "voice": "own"
         },
-        "guns": {
-          "toward": "stricter gun laws",
-          "strength": "strong",
-          "text": "Casar supports an assault-weapons ban, expanded background checks, and a federal gun-violence-prevention office.",
-          "quote": "I support legislation to ban assault weapons, expand background checks, and establish a federal Office of Gun Violence Prevention.",
-          "sourceUrl": "https://casar.house.gov/issues/gun-violence",
-          "agreement": "3/3",
-          "voice": "own"
-        },
         "abortion": {
           "toward": "protecting access",
           "strength": "strong",
@@ -141,6 +123,16 @@
           "sourceUrl": "https://casar.house.gov/issues/climate",
           "agreement": "3/3",
           "voice": "own"
+        }
+      },
+      "held": {
+        "guns": {
+          "reason": "source-changed",
+          "sourceUrl": "https://casar.house.gov/issues/gun-violence"
+        },
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://casar.house.gov/issues"
         }
       }
     }

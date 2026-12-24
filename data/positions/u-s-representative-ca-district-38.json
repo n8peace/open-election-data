@@ -42,15 +42,12 @@
           "sourceUrl": "https://www.hildasolis.com/",
           "agreement": "4/5",
           "voice": "reported"
-        },
+        }
+      },
+      "held": {
         "health": {
-          "toward": "public coverage",
-          "strength": "strong",
-          "text": "She voted to expand the SCHIP children's health program and helped implement the Affordable Care Act as Secretary of Labor.",
-          "quote": "Voted YES on adding 2 to 4 million children to SCHIP eligibility.",
-          "sourceUrl": "https://ontheissues.org/CA/Hilda_Solis.htm",
-          "agreement": "4/5",
-          "voice": "record"
+          "reason": "source-changed",
+          "sourceUrl": "https://ontheissues.org/CA/Hilda_Solis.htm"
         }
       }
     },

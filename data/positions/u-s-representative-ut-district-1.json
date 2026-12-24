@@ -222,15 +222,6 @@
           "agreement": "5/10",
           "voice": "reported"
         },
-        "housing": {
-          "toward": "building more housing",
-          "strength": "strong",
-          "text": "Owen says he would tie federal funding to local zoning reform as a way to support affordable housing.",
-          "quote": "Riley will fight for affordable housing through conditionalizing federal funding to localities implementing common-sense zoning reform.",
-          "sourceUrl": "https://www.utahriley.com/issues",
-          "agreement": "10/10",
-          "voice": "reported"
-        },
         "schools": {
           "toward": "district public schools",
           "strength": "lean",
@@ -239,6 +230,12 @@
           "sourceUrl": "https://www.utahsswa.org/2026candidate-responses",
           "agreement": "5/10",
           "voice": "own"
+        }
+      },
+      "held": {
+        "housing": {
+          "reason": "source-changed",
+          "sourceUrl": "https://www.utahriley.com/issues"
         }
       }
     }

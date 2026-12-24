@@ -276,15 +276,6 @@
       "name": "William B. Redpath",
       "party": "Libertarian",
       "stances": {
-        "tax": {
-          "toward": "lower taxes",
-          "strength": "strong",
-          "text": "He calls for lower taxes and proposes replacing the current tax code with a flat individual income tax and a distributed profits tax.",
-          "quote": "My campaign calls for reduced government spending, lower taxes and real respect for civil liberties.",
-          "sourceUrl": "https://billredpath.com/",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "immigration": {
           "toward": "more legal pathways",
           "strength": "strong",
@@ -294,15 +285,6 @@
           "agreement": "5/5",
           "voice": "reported"
         },
-        "cannabis": {
-          "toward": "legalizing it",
-          "strength": "strong",
-          "text": "He says the federal government should end drug prohibition and let states set their own policies.",
-          "quote": "the Federal government should end its drug prohibition and allow the states to address this issue.",
-          "sourceUrl": "https://billredpath.com/",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "health": {
           "toward": "private insurance",
           "strength": "lean",
@@ -311,6 +293,16 @@
           "sourceUrl": "https://www.wtap.com/2026/05/01/ohio-us-senate-primary-candidates-outline-priorities-ahead-may-5-election/",
           "agreement": "3/5",
           "voice": "own"
+        }
+      },
+      "held": {
+        "cannabis": {
+          "reason": "source-changed",
+          "sourceUrl": "https://billredpath.com/"
+        },
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://billredpath.com/"
         }
       }
     }

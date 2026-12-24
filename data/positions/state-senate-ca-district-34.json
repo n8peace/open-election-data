@@ -93,15 +93,6 @@
           "agreement": "4/5",
           "voice": "own"
         },
-        "housing": {
-          "toward": "building more housing",
-          "strength": "strong",
-          "text": "Shader called affordable-housing construction important and advocated reducing regulatory obstacles to homebuilding.",
-          "quote": "Building more affordable housing projects is important, but I believe the state of California passes laws and regulations that many times causes slower development of affordable housing projects. We need to incentivize home building and not make it harder.",
-          "sourceUrl": "https://us.headtopics.com/news/rhonda-shader-sd-34-candidate-2026-primary-election-83052442",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "schools": {
           "toward": "school choice",
           "strength": "strong",
@@ -137,15 +128,16 @@
           "sourceUrl": "https://shaderforsenate.com/issues/",
           "agreement": "5/5",
           "voice": "reported"
-        },
+        }
+      },
+      "held": {
         "energy": {
-          "toward": "cheaper energy",
-          "strength": "strong",
-          "text": "Shader supports dismantling cap-and-trade because she says its costs are passed on to consumers.",
-          "quote": "I would support the dismantling of the cap-and-trade program that is making all our transportation, utilities, and businesses pass this cost on to consumers.",
-          "sourceUrl": "https://us.headtopics.com/news/rhonda-shader-sd-34-candidate-2026-primary-election-83052442",
-          "agreement": "5/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/rhonda-shader-sd-34-candidate-2026-primary-election-83052442"
+        },
+        "housing": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/rhonda-shader-sd-34-candidate-2026-primary-election-83052442"
         }
       }
     }

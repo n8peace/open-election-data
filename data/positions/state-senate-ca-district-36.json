@@ -84,33 +84,6 @@
       "name": "Tony Strickland",
       "party": "Republican",
       "stances": {
-        "wages": {
-          "toward": "market-set wages",
-          "strength": "strong",
-          "text": "He opposed California's scheduled minimum-wage increase, saying it harms small fast-food businesses.",
-          "quote": "California is already about as anti-business as it gets, and now another minimum wage increase is set to take effect next year. Small, family-owned fast-food operators are already feeling the squeeze and have seen the serious harm this policy has caused.",
-          "sourceUrl": "https://sr36.senate.ca.gov/content/august-2026-e-newsletter-back-school-and-back-sacramento",
-          "agreement": "3/5",
-          "voice": "own"
-        },
-        "housing": {
-          "toward": "slower growth",
-          "strength": "strong",
-          "text": "Strickland introduced SB 979 to strengthen local control over state housing targets and said housing policy should protect community character.",
-          "quote": "Housing policies must not be one-size-fits-all. They must respect local priorities, infrastructure readiness, and community character. Additionally, fairness and local input must guide these decisions.",
-          "sourceUrl": "https://sr36.senate.ca.gov/content/senator-strickland-calls-fairness-local-housing-requirements-introduces-sb-979",
-          "agreement": "5/5",
-          "voice": "own"
-        },
-        "sentencing": {
-          "toward": "tougher sentences",
-          "strength": "strong",
-          "text": "Strickland urged the governor to block an offender's early release and said early release should not be considered in the case.",
-          "quote": "Now, due to the state’s corrupt early release system, these families are dealt another blow. There is no justice for these families as early release should never be on the table.",
-          "sourceUrl": "https://sr36.senate.ca.gov/content/senator-strickland-urges-governor-newsom-block-early-release-killer-oscar-eduardo-ortega",
-          "agreement": "4/5",
-          "voice": "own"
-        },
         "abortion": {
           "toward": "restricting abortion",
           "strength": "lean",
@@ -120,15 +93,6 @@
           "agreement": "3/5",
           "voice": "reported"
         },
-        "energy": {
-          "toward": "cheaper energy",
-          "strength": "strong",
-          "text": "Strickland opposed rules encouraging replacement of natural-gas furnaces and water heaters with electric units because of their cost to households.",
-          "quote": "It is never a good idea to impose excessive regulations, especially considering that the cost of living for Californians is 42% higher than the national average. Many residents in my district have expressed their struggles to afford basic necessities like food, rent, and gas due to the state’s already existing overregulation",
-          "sourceUrl": "https://sr36.senate.ca.gov/content/costly-new-mandate-scaqmd-will-hurt-californians-warns-senator-strickland",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "voting": {
           "toward": "tighter rules",
           "strength": "strong",
@@ -137,6 +101,24 @@
           "sourceUrl": "https://www.stricklandforsenate.com/issues",
           "agreement": "5/5",
           "voice": "reported"
+        }
+      },
+      "held": {
+        "energy": {
+          "reason": "source-changed",
+          "sourceUrl": "https://sr36.senate.ca.gov/content/costly-new-mandate-scaqmd-will-hurt-californians-warns-senator-strickland"
+        },
+        "housing": {
+          "reason": "source-changed",
+          "sourceUrl": "https://sr36.senate.ca.gov/content/senator-strickland-calls-fairness-local-housing-requirements-introduces-sb-979"
+        },
+        "sentencing": {
+          "reason": "source-changed",
+          "sourceUrl": "https://sr36.senate.ca.gov/content/senator-strickland-urges-governor-newsom-block-early-release-killer-oscar-eduardo-ortega"
+        },
+        "wages": {
+          "reason": "source-changed",
+          "sourceUrl": "https://sr36.senate.ca.gov/content/august-2026-e-newsletter-back-school-and-back-sacramento"
         }
       }
     }

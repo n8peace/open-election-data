@@ -25,15 +25,6 @@
       "name": "Robert Garcia",
       "party": "Democratic",
       "stances": {
-        "wages": {
-          "toward": "higher wage floors",
-          "strength": "strong",
-          "text": "Garcia states that he supports raising wages for working families.",
-          "quote": "Congressman Garcia's stance on raising wages for working families",
-          "sourceUrl": "https://robertgarcia.house.gov/issues",
-          "agreement": "9/10",
-          "voice": "reported"
-        },
         "trade": {
           "toward": "freer trade",
           "strength": "lean",
@@ -115,15 +106,6 @@
           "agreement": "6/10",
           "voice": "own"
         },
-        "energy": {
-          "toward": "faster emissions cuts",
-          "strength": "strong",
-          "text": "Garcia proposes reducing emissions through green jobs and technology.",
-          "quote": "Congressman Garcia's plan to reduce emissions through Green jobs and technology.",
-          "sourceUrl": "https://robertgarcia.house.gov/issues",
-          "agreement": "7/10",
-          "voice": "reported"
-        },
         "voting": {
           "toward": "easier voting",
           "strength": "strong",
@@ -132,6 +114,16 @@
           "sourceUrl": "https://federalvoice.com/robert-garcia/",
           "agreement": "4/10",
           "voice": "own"
+        }
+      },
+      "held": {
+        "energy": {
+          "reason": "source-changed",
+          "sourceUrl": "https://robertgarcia.house.gov/issues"
+        },
+        "wages": {
+          "reason": "source-changed",
+          "sourceUrl": "https://robertgarcia.house.gov/issues"
         }
       }
     },

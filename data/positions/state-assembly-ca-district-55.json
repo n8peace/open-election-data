@@ -39,15 +39,12 @@
           "quote": "investing in community-based prevention to create safer communities",
           "sourceUrl": "https://onyourballot.vote411.org/m/race-detail.do?id=6388881",
           "agreement": "3/5"
-        },
+        }
+      },
+      "held": {
         "health": {
-          "toward": "public coverage",
-          "strength": "lean",
-          "text": "Brown explicitly supports expanding state-supported health coverage, including for residents who are not citizens.",
-          "quote": "I support expanding access to healthcare so that more Californians, including those who are not citizens, can receive the care they need.",
-          "sourceUrl": "https://us.headtopics.com/news/ashley-brown-ad-55-candidate-2026-primary-election-83059411",
-          "agreement": "4/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/ashley-brown-ad-55-candidate-2026-primary-election-83059411"
         }
       }
     },

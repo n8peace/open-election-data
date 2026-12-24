@@ -138,15 +138,6 @@
           "agreement": "3/3",
           "voice": "own"
         },
-        "safety": {
-          "toward": "neither side",
-          "strength": "lean",
-          "text": "Goldsmith supports increasing funding for both law enforcement and prevention-oriented mental-health and addiction services.",
-          "quote": "I believe we need to increase funding for state and local law enforcement while expanding effective mental health and addiction services that reduce repeat offenses.",
-          "sourceUrl": "https://us.headtopics.com/news/brian-goldsmith-sd-24-candidate-2026-primary-election-83032907",
-          "agreement": "3/3",
-          "voice": "own"
-        },
         "sentencing": {
           "toward": "neither side",
           "strength": "lean",
@@ -174,15 +165,6 @@
           "agreement": "3/3",
           "voice": "own"
         },
-        "abortion": {
-          "toward": "protecting access",
-          "strength": "strong",
-          "text": "Goldsmith supports legal protections for health-care providers who offer abortion care.",
-          "quote": "I support policies that provide legal protections for health care providers who offer abortion and gender-affirming care, safeguarding them from criminal penalties and threats to their safety.",
-          "sourceUrl": "https://us.headtopics.com/news/brian-goldsmith-sd-24-candidate-2026-primary-election-83032907",
-          "agreement": "2/3",
-          "voice": "own"
-        },
         "health": {
           "toward": "public coverage",
           "strength": "strong",
@@ -191,15 +173,20 @@
           "sourceUrl": "https://www.briangoldsmith.com/issues",
           "agreement": "3/3",
           "voice": "own"
+        }
+      },
+      "held": {
+        "abortion": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/brian-goldsmith-sd-24-candidate-2026-primary-election-83032907"
         },
         "energy": {
-          "toward": "faster emissions cuts",
-          "strength": "strong",
-          "text": "Goldsmith supports transitioning away from fossil fuels and expanding renewable energy and electric-vehicle adoption.",
-          "quote": "I believe fossil fuels should play an ever-smaller and diminishing role in our economy. Renewable energy is both cleaner and cheaper, and we should do everything politically and economically possible to transition away from fossil fuels.",
-          "sourceUrl": "https://us.headtopics.com/news/brian-goldsmith-sd-24-candidate-2026-primary-election-83032907",
-          "agreement": "3/3",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/brian-goldsmith-sd-24-candidate-2026-primary-election-83032907"
+        },
+        "safety": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/brian-goldsmith-sd-24-candidate-2026-primary-election-83032907"
         }
       }
     }

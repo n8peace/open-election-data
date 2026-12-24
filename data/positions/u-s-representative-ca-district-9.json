@@ -94,15 +94,6 @@
       "name": "John McBride",
       "party": "Republican",
       "stances": {
-        "tax": {
-          "toward": "lower taxes",
-          "strength": "strong",
-          "text": "His campaign platform calls for reducing tax policies, shrinking government spending, and eliminating taxes on Social Security benefits.",
-          "quote": "Reduce Oppressive Tax Policies -Drastically Shrink Government Spending",
-          "sourceUrl": "https://johnmcbrideforcongress.com",
-          "agreement": "5/10",
-          "voice": "own"
-        },
         "schools": {
           "toward": "school choice",
           "strength": "lean",
@@ -120,15 +111,16 @@
           "sourceUrl": "https://www.kcra.com/article/california-june-2-primary-election-congressional-district-9-candidates-on-the-issues/71373283",
           "agreement": "7/10",
           "voice": "reported"
-        },
+        }
+      },
+      "held": {
         "immigration": {
-          "toward": "stricter enforcement",
-          "strength": "lean",
-          "text": "His campaign platform lists strengthening the southern border as a priority.",
-          "quote": "Stronger Southern Border",
-          "sourceUrl": "https://johnmcbrideforcongress.com",
-          "agreement": "5/10",
-          "voice": "reported"
+          "reason": "source-changed",
+          "sourceUrl": "https://johnmcbrideforcongress.com"
+        },
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://johnmcbrideforcongress.com"
         }
       }
     }

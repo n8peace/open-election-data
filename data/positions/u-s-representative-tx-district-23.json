@@ -24,51 +24,27 @@
     {
       "name": "Brandon Herrera",
       "party": "Republican",
-      "stances": {
-        "tax": {
-          "toward": "lower taxes",
-          "strength": "strong",
-          "text": "He pledged no new taxes and said he would rein in government spending.",
-          "quote": "Brandon has taken the “No New Taxes” pledge and will fight to rein in wasteful government spending that fuels inflation.",
-          "sourceUrl": "https://gf.brandonherreraforcongress.com/issues/",
-          "agreement": "5/5",
-          "voice": "reported"
+      "stances": {},
+      "held": {
+        "abortion": {
+          "reason": "source-changed",
+          "sourceUrl": "https://gf.brandonherreraforcongress.com/issues/"
         },
         "debt": {
-          "toward": "protecting benefits",
-          "strength": "strong",
-          "text": "He said he would oppose cuts to Social Security and Medicare benefits.",
-          "quote": "Brandon will oppose cuts to Social Security and Medicare benefits that seniors rely on.",
-          "sourceUrl": "https://gf.brandonherreraforcongress.com/issues/",
-          "agreement": "5/5",
-          "voice": "reported"
-        },
-        "schools": {
-          "toward": "school choice",
-          "strength": "strong",
-          "text": "He said he would support national school choice and legislation directing education dollars to follow students.",
-          "quote": "Brandon will sponsor legislation ensuring education dollars follow the student, whether they attend public, private, or parochial school",
-          "sourceUrl": "https://gf.brandonherreraforcongress.com/issues/",
-          "agreement": "4/5",
-          "voice": "reported"
+          "reason": "source-changed",
+          "sourceUrl": "https://gf.brandonherreraforcongress.com/issues/"
         },
         "guns": {
-          "toward": "fewer restrictions",
-          "strength": "strong",
-          "text": "He opposes new firearm regulations and supports repealing the National Firearms Act.",
-          "quote": "Oppose any new regulations on firearms and sponsor the repeal of the NFA.",
-          "sourceUrl": "https://brandonherreraforcongress.com/theplan/",
-          "agreement": "5/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://brandonherreraforcongress.com/theplan/"
         },
-        "abortion": {
-          "toward": "restricting abortion",
-          "strength": "strong",
-          "text": "He opposes government funding for abortion and supports the Infant Born Alive Act.",
-          "quote": "Brandon is committed to defending life at every stage. He will oppose all government funding for abortion and, on day one, sponsor the Infant Born Alive Act",
-          "sourceUrl": "https://gf.brandonherreraforcongress.com/issues/",
-          "agreement": "5/5",
-          "voice": "reported"
+        "schools": {
+          "reason": "source-changed",
+          "sourceUrl": "https://gf.brandonherreraforcongress.com/issues/"
+        },
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://gf.brandonherreraforcongress.com/issues/"
         }
       }
     },
