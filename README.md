@@ -66,6 +66,8 @@ Taxes & services, wages & workers, trade & tariffs, debt & retirement, housing, 
 
 In the data, `stances` holds a candidate's positions, `toward` is the side they lean to, `strength` is `lean` or `strong`, and `agreement` is how many research agents agreed.
 
+`held` lists issues where we had a position, but its quote is no longer on the page we cited. Each entry has a `reason` (always `source-changed`) and the old `sourceUrl`. It means we are looking for a current source. It does not mean the candidate has no position.
+
 ## How it's researched
 
 - **Agents have to agree.** Independent agents on models from different AI companies each search and read on their own. A position is published when two of three agree and none disagree. Two more agents run when only one found something; ten run, and a majority decides, when they conflict.

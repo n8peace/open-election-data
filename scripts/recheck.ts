@@ -90,7 +90,9 @@ async function main() {
   const changed = JSON.stringify([before ?? null, beforeHeld ?? null]) !== JSON.stringify([choice.stances?.[id] ?? null, choice.held?.[id] ?? null]);
   const sameSide = (before?.toward ?? 'none') === (choice.stances?.[id]?.toward ?? 'none') && (before?.strength ?? '') === (choice.stances?.[id]?.strength ?? '');
   if (!changed || sameSide) {
-    summary.push('', 'The recheck agrees with what we had, so nothing changes. If you still think it’s wrong, reply with a link that shows it.');
+    summary.push('', choice.held?.[id]
+      ? 'The recheck did not find a source for this position, so it stays held. If you have a link that shows it, reply with it.'
+      : 'The recheck agrees with what we had, so nothing changes. If you still think it’s wrong, reply with a link that shows it.');
     return done();
   }
   PositionsFileSchema.parse(raw); // never write an invalid file
