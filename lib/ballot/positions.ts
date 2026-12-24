@@ -35,6 +35,12 @@ const StancesSchema = z.partialRecord(z.enum(ISSUE_IDS), StanceSchema).transform
   return out;
 });
 
+// A position taken down because its quote left its source page. No side, claim or quote.
+const HeldSchema = z.strictObject({
+  reason: z.literal('source-changed'),
+  sourceUrl: z.url({ protocol: /^https?$/ }).regex(/^https?:\/\//),
+});
+
 export const PositionsFileSchema = z.object({
   office: z.string(),
   district: z.string().optional(),
@@ -49,11 +55,23 @@ export const PositionsFileSchema = z.object({
       name: z.string(),
       party: z.string().optional(),
       stances: StancesSchema,
+      held: z.partialRecord(z.enum(ISSUE_IDS), HeldSchema).optional(),
     }),
   ),
   sources: z.string().optional(),
   checkedAt: z.string(),
   reviewed: z.boolean(),
+}).superRefine((file, ctx) => {
+  for (const [choiceIndex, choice] of file.choices.entries()) {
+    for (const id of Object.keys(choice.held ?? {}) as IssueId[]) {
+      if (choice.stances[id]) {
+        ctx.addIssue({ code: 'custom', path: ['choices', choiceIndex, 'held', id], message: `${choice.name}: ${id} cannot be both held and in stances.` });
+      }
+      if (!file.issues.includes(id)) {
+        ctx.addIssue({ code: 'custom', path: ['choices', choiceIndex, 'held', id], message: `${choice.name}: held issue ${id} is not listed in this contest's issues.` });
+      }
+    }
+  }
 });
 
 export type PositionsFile = z.output<typeof PositionsFileSchema>;
@@ -66,13 +84,33 @@ export const slug = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^
 export const contestKey = (office: string, district?: string) => slug([office, district].filter(Boolean).join(' '));
 export const nameKey = (name: string) => slug(name).split('-').filter((p) => p.length > 1).sort().join('-');
 
+export function clearHold(choice: { held?: Partial<Record<IssueId, unknown>> }, id: IssueId): void {
+  if (!choice.held) return;
+  delete choice.held[id];
+  if (!Object.keys(choice.held).length) delete choice.held;
+}
+
 /** Loads all research files keyed by file name. */
-export async function loadPositions(): Promise<Map<string, PositionsFileInput>> {
+export async function loadPositions(dir = POSITIONS_DIR): Promise<Map<string, PositionsFileInput>> {
   const out = new Map<string, PositionsFileInput>();
-  const files = (await readdir(POSITIONS_DIR).catch(() => [] as string[])).filter((f) => f.endsWith('.json') && !f.startsWith('_')).sort();
+  const errors: string[] = [];
+  const files = (await readdir(dir).catch(() => [] as string[])).filter((f) => f.endsWith('.json') && !f.startsWith('_')).sort();
   for (const f of files) {
-    const raw = JSON.parse(await readFile(path.join(POSITIONS_DIR, f), 'utf8'));
-    if (PositionsFileSchema.safeParse(raw).success) out.set(f.replace(/\.json$/, ''), raw);
+    const fullPath = path.join(dir, f);
+    let raw: unknown;
+    try {
+      raw = JSON.parse(await readFile(fullPath, 'utf8'));
+    } catch {
+      errors.push(`${fullPath}: invalid JSON`);
+      continue;
+    }
+    const parsed = PositionsFileSchema.safeParse(raw);
+    if (!parsed.success) {
+      errors.push(...parsed.error.issues.map((issue) => `${fullPath}: ${issue.path.join('.') || '<root>'}: ${issue.message}`));
+      continue;
+    }
+    out.set(f.replace(/\.json$/, ''), raw as PositionsFileInput);
   }
+  if (errors.length) throw new Error(`Invalid positions files:\n${errors.join('\n')}`);
   return out;
 }

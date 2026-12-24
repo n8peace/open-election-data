@@ -199,24 +199,6 @@
           "agreement": "6/10",
           "voice": "own"
         },
-        "debt": {
-          "toward": "protecting benefits",
-          "strength": "strong",
-          "text": "He says he will oppose Social Security benefit cuts and another increase in the retirement age.",
-          "quote": "I will oppose benefit cuts and another increase in the retirement age. Congress made this promise, and Congress must keep it.",
-          "sourceUrl": "https://serranoforamerica.com/stories",
-          "agreement": "10/10",
-          "voice": "own"
-        },
-        "immigration": {
-          "toward": "neither side",
-          "strength": "lean",
-          "text": "He supports stronger border enforcement and faster lawful immigration while also emphasizing due process.",
-          "quote": "I will support stronger border enforcement, faster lawful immigration, and firm action against cartels and traffickers—while protecting due process and America’s constitutional principles.",
-          "sourceUrl": "https://serranoforamerica.com/stories",
-          "agreement": "7/10",
-          "voice": "own"
-        },
         "guns": {
           "toward": "fewer restrictions",
           "strength": "strong",
@@ -243,6 +225,16 @@
           "sourceUrl": "https://ivoterguide.com/candidate/20833/race/1379/election/543",
           "agreement": "7/10",
           "voice": "own"
+        }
+      },
+      "held": {
+        "debt": {
+          "reason": "source-changed",
+          "sourceUrl": "https://serranoforamerica.com/stories"
+        },
+        "immigration": {
+          "reason": "source-changed",
+          "sourceUrl": "https://serranoforamerica.com/stories"
         }
       }
     },

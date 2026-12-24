@@ -137,24 +137,6 @@
       "name": "Mike Netter",
       "party": "Republican",
       "stances": {
-        "tax": {
-          "toward": "lower taxes",
-          "strength": "strong",
-          "text": "Netter called for broad tax and fee reductions alongside lower government spending.",
-          "quote": "Less taxation, across the board, puts more money in people’s pockets. Fees, income taxes, and other of the many miscellaneous taxes we pay every day need to be reduced. Government needs to spend less and tax less.",
-          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129",
-          "agreement": "5/5",
-          "voice": "own"
-        },
-        "housing": {
-          "toward": "building more housing",
-          "strength": "strong",
-          "text": "Netter proposed incentives for small builders and a streamlined 12-to-18-month approval and construction process on underused property.",
-          "quote": "Incentives need to be offered to the small builders to build on underutilized property. These properties need to have a streamlined system from design to building completion of 12-18 months.",
-          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "schools": {
           "toward": "school choice",
           "strength": "strong",
@@ -163,33 +145,6 @@
           "sourceUrl": "https://freedomvoterguide.com/candidates/mike-netter/",
           "agreement": "5/5",
           "voice": "reported"
-        },
-        "safety": {
-          "toward": "more enforcement",
-          "strength": "strong",
-          "text": "Netter proposed increasing annual police funding by approximately $1 billion to $3 billion and modernizing public-safety infrastructure.",
-          "quote": "We need to increase funding for our cops by roughly $1-3 billion a year and help modernize infrastructure.",
-          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129",
-          "agreement": "5/5",
-          "voice": "own"
-        },
-        "sentencing": {
-          "toward": "tougher sentences",
-          "strength": "strong",
-          "text": "Netter said California has gone too far in reducing criminal sentences and penalties and called for repealing expanded early-parole eligibility.",
-          "quote": "The California Legislature has gone too far in sentence and penalty reform for convicted criminals.",
-          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129",
-          "agreement": "5/5",
-          "voice": "own"
-        },
-        "immigration": {
-          "toward": "stricter enforcement",
-          "strength": "strong",
-          "text": "Netter said state and local authorities should cooperate with federal immigration enforcement and end sanctuary policies.",
-          "quote": "Local law enforcement must cooperate with the federal government. It’s the law. The illusion of sanctuary must end.",
-          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129",
-          "agreement": "5/5",
-          "voice": "own"
         },
         "abortion": {
           "toward": "restricting abortion",
@@ -209,24 +164,6 @@
           "agreement": "5/5",
           "voice": "reported"
         },
-        "health": {
-          "toward": "private insurance",
-          "strength": "lean",
-          "text": "Netter emphasized reducing regulatory costs and increasing competition among independent medical practices as his approach to lowering health-care costs.",
-          "quote": "The best way to keep healthcare costs down is to create a better business environment so local doctors, particularly with smaller offices, face less associated regulatory fees and taxes, thus lowering overhead and generating more competition on the local level, especially in poor and underserved communities.",
-          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129",
-          "agreement": "5/5",
-          "voice": "own"
-        },
-        "energy": {
-          "toward": "cheaper energy",
-          "strength": "strong",
-          "text": "Netter proposed increasing in-state oil production and reversing state penalties on oil companies to increase energy supply.",
-          "quote": "We need to focus on drilling domestically in California to increase supply while simultaneously achieving our climate goals.",
-          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "voting": {
           "toward": "tighter rules",
           "strength": "strong",
@@ -235,6 +172,36 @@
           "sourceUrl": "https://californiaglobe.com/fr/state-senate-candidate-mike-netter-its-time-to-undo-a-lot-of-bad-laws/",
           "agreement": "3/5",
           "voice": "own"
+        }
+      },
+      "held": {
+        "energy": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129"
+        },
+        "health": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129"
+        },
+        "housing": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129"
+        },
+        "immigration": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129"
+        },
+        "safety": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129"
+        },
+        "sentencing": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129"
+        },
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/mike-netter-sd-22-candidate-2026-primary-election-83031129"
         }
       }
     }

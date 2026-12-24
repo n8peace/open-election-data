@@ -94,15 +94,6 @@
       "name": "Chaz Molder",
       "party": "Democratic",
       "stances": {
-        "tax": {
-          "toward": "neither side",
-          "strength": "lean",
-          "text": "As mayor, he passed eight balanced budgets without property tax increases while investing in education and public safety.",
-          "quote": "He’s passed eight balanced budgets with no property tax increases, while simultaneously investing in education and public safety.",
-          "sourceUrl": "https://chazmolder.com/meet-chaz/",
-          "agreement": "4/5",
-          "voice": "reported"
-        },
         "wages": {
           "toward": "higher wage floors",
           "strength": "lean",
@@ -120,6 +111,12 @@
           "sourceUrl": "https://chazmolder.com/issues/",
           "agreement": "3/5",
           "voice": "own"
+        }
+      },
+      "held": {
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://chazmolder.com/meet-chaz/"
         }
       }
     },

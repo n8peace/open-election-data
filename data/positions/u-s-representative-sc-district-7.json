@@ -69,14 +69,12 @@
           "sourceUrl": "https://web.archive.org/web/20260922190720/https://www.vincentforcongress.com/news/testimony-against-state-bill-323",
           "agreement": "4/5",
           "voice": "reported"
-        },
+        }
+      },
+      "held": {
         "health": {
-          "toward": "public coverage",
-          "strength": "strong",
-          "text": "He supports protecting Medicaid and health-care tax credits.",
-          "quote": "Protect Medicaid and keep our rural hospitals and clinics open, because in places like Marion and Dillon, the nearest emergency room can already be an hour away, and Marlboro County has no hospital at all.",
-          "sourceUrl": "https://www.vincentforcongress.com/issues/issue-2",
-          "agreement": "4/5"
+          "reason": "source-changed",
+          "sourceUrl": "https://www.vincentforcongress.com/issues/issue-2"
         }
       }
     },

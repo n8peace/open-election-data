@@ -34,51 +34,6 @@
           "agreement": "4/10",
           "voice": "own"
         },
-        "wages": {
-          "toward": "higher wage floors",
-          "strength": "strong",
-          "text": "Dalton supports raising the federal minimum wage and passing the PRO Act to strengthen labor unions.",
-          "quote": "With prices rising, wages also need to keep up – which is why I support raising the federal minimum wage and passing the PRO Act, so labor unions can advocate for workers in a changing economy.",
-          "sourceUrl": "https://baledalton.com/priorities/",
-          "agreement": "10/10",
-          "voice": "own"
-        },
-        "trade": {
-          "toward": "freer trade",
-          "strength": "strong",
-          "text": "Dalton calls for reversing the administration’s tariffs, which he says have raised consumer costs.",
-          "quote": "We need to stop the bleeding, by reversing health care premium hikes and illegal, unpredictable tariffs.",
-          "sourceUrl": "https://baledalton.com/priorities/",
-          "agreement": "7/10",
-          "voice": "own"
-        },
-        "debt": {
-          "toward": "protecting benefits",
-          "strength": "strong",
-          "text": "Dalton supports protecting Social Security and Medicare while addressing government waste and the national debt.",
-          "quote": "We need to elect members of Congress who will restore funding to Medicaid, reverse premium cuts, and protect Social Security and Medicare for generations to come.",
-          "sourceUrl": "https://baledalton.com/priorities/",
-          "agreement": "10/10",
-          "voice": "own"
-        },
-        "housing": {
-          "toward": "building more housing",
-          "strength": "strong",
-          "text": "Dalton says Congress should enable construction of more housing at all income levels to increase supply.",
-          "quote": "While we absolutely need to enable the creation of more housing at all income levels in order to increase supply, we also should ban Wall Street speculators from buying up single-family homes, which further reduces options for families and drives up costs for everyone else.",
-          "sourceUrl": "https://baledalton.com/priorities/",
-          "agreement": "7/10",
-          "voice": "own"
-        },
-        "safety": {
-          "toward": "more enforcement",
-          "strength": "strong",
-          "text": "Dalton says police departments should be fully funded and adequately equipped.",
-          "quote": "We must ensure that our police departments are fully funded and have the resources they need to do their job well.",
-          "sourceUrl": "https://baledalton.com/priorities/",
-          "agreement": "10/10",
-          "voice": "own"
-        },
         "immigration": {
           "toward": "neither side",
           "strength": "lean",
@@ -95,33 +50,40 @@
           "sourceUrl": "https://giffords.org/candidates/bale-dalton/",
           "agreement": "4/10",
           "voice": "reported"
-        },
+        }
+      },
+      "held": {
         "abortion": {
-          "toward": "protecting access",
-          "strength": "strong",
-          "text": "Dalton supports codifying Roe v. Wade protections in federal law.",
-          "quote": "That’s why I support codifying Roe into federal law, to put these decisions back where they belong – with patients.",
-          "sourceUrl": "https://baledalton.com/priorities/",
-          "agreement": "10/10",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://baledalton.com/priorities/"
         },
-        "health": {
-          "toward": "public coverage",
-          "strength": "strong",
-          "text": "Dalton supports restoring Medicaid funding and building on the Affordable Care Act.",
-          "quote": "We need to build on the Affordable Care Act to lower premiums, deductibles, and surprise medical bills that keep hardworking families from seeking care.",
-          "sourceUrl": "https://baledalton.com/priorities/",
-          "agreement": "10/10",
-          "voice": "own"
+        "debt": {
+          "reason": "source-changed",
+          "sourceUrl": "https://baledalton.com/priorities/"
         },
         "energy": {
-          "toward": "cheaper energy",
-          "strength": "lean",
-          "text": "Dalton supports an all-of-the-above energy policy aimed at energy independence and lower consumer costs.",
-          "quote": "Endorsing an all-of-the-above energy policy means strengthening our nation’s energy independence and reducing our need for foreign oil and Chinese solar while also lowering costs for American consumers.",
-          "sourceUrl": "https://baledalton.com/priorities/",
-          "agreement": "4/10",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://baledalton.com/priorities/"
+        },
+        "health": {
+          "reason": "source-changed",
+          "sourceUrl": "https://baledalton.com/priorities/"
+        },
+        "housing": {
+          "reason": "source-changed",
+          "sourceUrl": "https://baledalton.com/priorities/"
+        },
+        "safety": {
+          "reason": "source-changed",
+          "sourceUrl": "https://baledalton.com/priorities/"
+        },
+        "trade": {
+          "reason": "source-changed",
+          "sourceUrl": "https://baledalton.com/priorities/"
+        },
+        "wages": {
+          "reason": "source-changed",
+          "sourceUrl": "https://baledalton.com/priorities/"
         }
       }
     },

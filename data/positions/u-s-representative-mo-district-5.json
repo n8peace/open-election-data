@@ -25,51 +25,6 @@
       "name": "Rick Brattin",
       "party": "Republican",
       "stances": {
-        "tax": {
-          "toward": "lower taxes",
-          "strength": "strong",
-          "text": "He says he has voted against tax hikes and supports cutting taxes.",
-          "quote": "With a proven record of opposing tax hikes in the Missouri legislature and fighting for legislation to place real limits on property taxes",
-          "sourceUrl": "https://rickbrattin.com/issues/",
-          "agreement": "5/5",
-          "voice": "reported"
-        },
-        "debt": {
-          "toward": "shrinking the debt",
-          "strength": "lean",
-          "text": "He says he will oppose federal spending he considers reckless because it increases the national debt.",
-          "quote": "he’ll fight in Congress against reckless spending that drives up our national debt and fuels inflation",
-          "sourceUrl": "https://rickbrattin.com/issues/",
-          "agreement": "4/5",
-          "voice": "reported"
-        },
-        "immigration": {
-          "toward": "stricter enforcement",
-          "strength": "strong",
-          "text": "He says he would support building the border wall, fully funding ICE, and deporting criminal undocumented immigrants.",
-          "quote": "In Congress, he’ll back President Trump’s efforts to build the wall, fully fund ICE, deport criminal illegal aliens",
-          "sourceUrl": "https://rickbrattin.com/issues/",
-          "agreement": "5/5",
-          "voice": "reported"
-        },
-        "guns": {
-          "toward": "fewer restrictions",
-          "strength": "strong",
-          "text": "He says he will oppose attempts to restrict the right to keep and bear arms.",
-          "quote": "In Congress, he’ll bring that same fight to the national level and stand firm against any attempt to infringe on our God-given right to keep and bear arms.",
-          "sourceUrl": "https://rickbrattin.com/issues/",
-          "agreement": "4/5",
-          "voice": "reported"
-        },
-        "abortion": {
-          "toward": "restricting abortion",
-          "strength": "strong",
-          "text": "He says he is pro-life, supported longer abortion waiting periods, and would seek to defund Planned Parenthood.",
-          "quote": "In Congress, he’ll fight hard to defund Planned Parenthood and protect our most vulnerable citizens, the unborn.",
-          "sourceUrl": "https://rickbrattin.com/issues/",
-          "agreement": "5/5",
-          "voice": "reported"
-        },
         "cannabis": {
           "toward": "keeping it illegal",
           "strength": "strong",
@@ -96,6 +51,28 @@
           "sourceUrl": "https://ivoterguide.com/candidate/958/race/851/election/900",
           "agreement": "4/5",
           "voice": "own"
+        }
+      },
+      "held": {
+        "abortion": {
+          "reason": "source-changed",
+          "sourceUrl": "https://rickbrattin.com/issues/"
+        },
+        "debt": {
+          "reason": "source-changed",
+          "sourceUrl": "https://rickbrattin.com/issues/"
+        },
+        "guns": {
+          "reason": "source-changed",
+          "sourceUrl": "https://rickbrattin.com/issues/"
+        },
+        "immigration": {
+          "reason": "source-changed",
+          "sourceUrl": "https://rickbrattin.com/issues/"
+        },
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://rickbrattin.com/issues/"
         }
       }
     },

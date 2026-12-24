@@ -34,38 +34,11 @@
           "agreement": "4/5",
           "voice": "own"
         },
-        "wages": {
-          "toward": "higher wage floors",
-          "strength": "strong",
-          "text": "She backs a federal jobs guarantee with a livable wage and has campaigned to raise the minimum wage.",
-          "quote": "Alexandria endorses a Federal Jobs Guarantee, because anyone who is willing and able to work shouldn't struggle to find employment.",
-          "sourceUrl": "https://www.ocasiocortez.com/issues",
-          "agreement": "5/5",
-          "voice": "reported"
-        },
-        "housing": {
-          "toward": "building more housing",
-          "strength": "lean",
-          "text": "She supports large-scale construction of new public and affordable housing to make housing available to everyone.",
-          "quote": "We must take action to provide stable, affordable housing to everyone, once and for all.",
-          "sourceUrl": "https://www.ocasiocortez.com/issues",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "safety": {
           "toward": "more prevention",
           "strength": "strong",
           "text": "She favors investing in social supports rather than incarceration.",
           "quote": "Instead of investing in mass incarceration, we need to invest in the most vulnerable members of our society.",
-          "sourceUrl": "https://www.ocasiocortez.com/issues",
-          "agreement": "5/5",
-          "voice": "own"
-        },
-        "immigration": {
-          "toward": "more legal pathways",
-          "strength": "strong",
-          "text": "She calls for legal status for undocumented immigrants and abolishing ICE.",
-          "quote": "It is past time to make undocumented individuals full members of the country they call their home and abolish ICE.",
           "sourceUrl": "https://www.ocasiocortez.com/issues",
           "agreement": "5/5",
           "voice": "own"
@@ -105,6 +78,20 @@
           "sourceUrl": "https://www.ocasiocortez.com/issues",
           "agreement": "4/5",
           "voice": "own"
+        }
+      },
+      "held": {
+        "housing": {
+          "reason": "source-changed",
+          "sourceUrl": "https://www.ocasiocortez.com/issues"
+        },
+        "immigration": {
+          "reason": "source-changed",
+          "sourceUrl": "https://www.ocasiocortez.com/issues"
+        },
+        "wages": {
+          "reason": "source-changed",
+          "sourceUrl": "https://www.ocasiocortez.com/issues"
         }
       }
     }

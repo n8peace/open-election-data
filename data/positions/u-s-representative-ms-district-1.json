@@ -25,24 +25,6 @@
       "name": "Johnny Baucom",
       "party": "Libertarian",
       "stances": {
-        "tax": {
-          "toward": "lower taxes",
-          "strength": "strong",
-          "text": "He says he aligns with a political outlook that favors less government and no taxation.",
-          "quote": "As they believe in less government, regulation, and no taxation. The belief in the founding principles of this nation as the end all be all to all arguments of civil liberty and personal rights. That is something I can get behind.",
-          "sourceUrl": "https://lp.org/candidate/johnny-michael-baucom-jr/",
-          "agreement": "5/5",
-          "voice": "own"
-        },
-        "housing": {
-          "toward": "building more housing",
-          "strength": "strong",
-          "text": "He proposes incentivizing more home construction and making building materials cheaper to reduce housing costs.",
-          "quote": "My main focus on lowering the cost of housing would be to make the materials for building these houses cheaper to buy and incentivizing the production of more houses through contractor friendly means.",
-          "sourceUrl": "https://lp.org/candidate/johnny-michael-baucom-jr/",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "schools": {
           "toward": "school choice",
           "strength": "strong",
@@ -60,6 +42,16 @@
           "sourceUrl": "https://magnoliatribune.com/2026/08/26/johnson-baucom-hope-to-unseat-heavily-favored-incumbent-kelly-in-mississippis-1st-congressional-district/",
           "agreement": "5/5",
           "voice": "own"
+        }
+      },
+      "held": {
+        "housing": {
+          "reason": "source-changed",
+          "sourceUrl": "https://lp.org/candidate/johnny-michael-baucom-jr/"
+        },
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://lp.org/candidate/johnny-michael-baucom-jr/"
         }
       }
     },

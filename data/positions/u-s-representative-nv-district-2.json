@@ -60,33 +60,20 @@
           "sourceUrl": "https://thenevadaindependent.com/es/article/where-do-the-candidates-in-northern-nevadas-2nd-congressional-district-stand-on-the-issues",
           "agreement": "4/5",
           "voice": "own"
-        },
+        }
+      },
+      "held": {
         "abortion": {
-          "toward": "protecting access",
-          "strength": "strong",
-          "text": "She supports federal legislation protecting reproductive freedom.",
-          "quote": "That means defending the Affordable Care Act, ensuring Medicaid covers mental and behavioral health issues, and protecting reproductive freedom through federal legislation.",
-          "sourceUrl": "https://electteresa.com/policy/",
-          "agreement": "3/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://electteresa.com/policy/"
         },
         "health": {
-          "toward": "public coverage",
-          "strength": "strong",
-          "text": "She supports the Affordable Care Act and Medicaid and says she voted to establish Nevada’s public-option health plan.",
-          "quote": "I voted to create public-option healthcare program, which covers 10,000 people through the Battle Born State Plan; made sure you can’t be charged out of pocket cost for contraception and extended the period of time you can get a prescription for contraception; voted for measures to address Nevada’s high maternal mortality rates; and voted for a package of legislation to create transparency in drug pricing.",
-          "sourceUrl": "https://electteresa.com/policy/",
-          "agreement": "5/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://electteresa.com/policy/"
         },
         "voting": {
-          "toward": "easier voting",
-          "strength": "strong",
-          "text": "She opposes the SAVE Act and supports expanded mail and early voting, automatic registration, and same-day registration.",
-          "quote": "That means opposing the SAVE Act and every other effort to institute onerous barriers to voter registration. It means expanding, not restricting, mail voting and early voting.",
-          "sourceUrl": "https://electteresa.com/policy/",
-          "agreement": "5/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://electteresa.com/policy/"
         }
       }
     },

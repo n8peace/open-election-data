@@ -85,15 +85,6 @@
           "agreement": "3/5",
           "voice": "own"
         },
-        "schools": {
-          "toward": "district public schools",
-          "strength": "strong",
-          "text": "Harris opposes vouchers because he says they divert funding from public schools to less-regulated schools.",
-          "quote": "Vouchers pull money from public schools, often to schools with less oversight which allows those schools to use unapproved curriculums.",
-          "sourceUrl": "https://pauldingcountyuncensored.com/shawn-harris-for-district-14-congressional-house/",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "guns": {
           "toward": "stricter gun laws",
           "strength": "strong",
@@ -120,15 +111,16 @@
           "sourceUrl": "https://www.shawnforgeorgia.com/on-the-issues/healthcare/",
           "agreement": "5/5",
           "voice": "own"
+        }
+      },
+      "held": {
+        "schools": {
+          "reason": "source-changed",
+          "sourceUrl": "https://pauldingcountyuncensored.com/shawn-harris-for-district-14-congressional-house/"
         },
         "voting": {
-          "toward": "easier voting",
-          "strength": "strong",
-          "text": "Harris supports the Freedom to Vote Act, the John Lewis Voting Rights Act and other measures that expand voting access.",
-          "quote": "I support the Freedom to Vote Act, the John Lewis Voting Rights Act and anything that makes voting more accessible to all people.",
-          "sourceUrl": "https://pauldingcountyuncensored.com/shawn-harris-for-district-14-congressional-house/",
-          "agreement": "5/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://pauldingcountyuncensored.com/shawn-harris-for-district-14-congressional-house/"
         }
       }
     },

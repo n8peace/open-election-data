@@ -287,15 +287,6 @@
           "agreement": "6/10",
           "voice": "own"
         },
-        "abortion": {
-          "toward": "protecting access",
-          "strength": "strong",
-          "text": "He says abortion should remain legal and opposes punitive government restrictions.",
-          "quote": "Abortion should be safe, legal, and rare. The most effective way to lower the total number of abortions is not through punitive government mandates",
-          "sourceUrl": "https://jacobanders.org/",
-          "agreement": "8/10",
-          "voice": "own"
-        },
         "health": {
           "toward": "public coverage",
           "strength": "strong",
@@ -322,6 +313,12 @@
           "sourceUrl": "https://jacobanders.org/",
           "agreement": "9/10",
           "voice": "own"
+        }
+      },
+      "held": {
+        "abortion": {
+          "reason": "source-changed",
+          "sourceUrl": "https://jacobanders.org/"
         }
       }
     },

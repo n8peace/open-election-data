@@ -25,15 +25,6 @@
       "name": "Bill Keating",
       "party": "Democratic",
       "stances": {
-        "tax": {
-          "toward": "more services",
-          "strength": "lean",
-          "text": "Keating supported the Inflation Reduction Act, which funds health and climate measures partly through a minimum corporate tax and tax enforcement.",
-          "quote": "All of this is paid for by establishing a minimum corporate tax to ensure that the wealthiest corporations finally start to pay their fair share",
-          "sourceUrl": "https://keatingforcongress.com/accomplishments",
-          "agreement": "3/5",
-          "voice": "reported"
-        },
         "wages": {
           "toward": "higher wage floors",
           "strength": "strong",
@@ -78,15 +69,6 @@
           "agreement": "4/5",
           "voice": "own"
         },
-        "guns": {
-          "toward": "stricter gun laws",
-          "strength": "strong",
-          "text": "He supported the Bipartisan Safer Communities Act and said he supports reinstating the assault-weapons ban.",
-          "quote": "including requiring people under 21 to undergo enhanced background checks, closing the “boyfriend loophole,” and providing funding to address youth mental health.",
-          "sourceUrl": "https://keatingforcongress.com/accomplishments",
-          "agreement": "3/5",
-          "voice": "reported"
-        },
         "cannabis": {
           "toward": "legalizing it",
           "strength": "lean",
@@ -119,6 +101,16 @@
           "quote": "I support restoring the protections of the Voting Rights Act through the John R. Lewis Voting Rights Advancement Act and the Freedom to Vote Act",
           "sourceUrl": "https://onyourballot.vote411.org/m/race-detail.do?id=72660292",
           "agreement": "5/5"
+        }
+      },
+      "held": {
+        "guns": {
+          "reason": "source-changed",
+          "sourceUrl": "https://keatingforcongress.com/accomplishments"
+        },
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://keatingforcongress.com/accomplishments"
         }
       }
     },

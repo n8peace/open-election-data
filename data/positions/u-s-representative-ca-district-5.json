@@ -25,15 +25,6 @@
       "name": "Tom McClintock",
       "party": "Republican",
       "stances": {
-        "tax": {
-          "toward": "lower taxes",
-          "strength": "lean",
-          "text": "Voted against the CHIPS Act and criticized the high tax costs of doing business in the United States.",
-          "quote": "Many years ago, the last silicon chip manufacturer closed its operations in Silicon Valley because of the high tax, energy and regulatory costs of doing business in the United States.",
-          "sourceUrl": "https://mcclintock.house.gov/issues/government-regulation",
-          "agreement": "8/10",
-          "voice": "own"
-        },
         "trade": {
           "toward": "freer trade",
           "strength": "strong",
@@ -87,6 +78,12 @@
           "sourceUrl": "https://mcclintock.house.gov/newsroom/current-issues",
           "agreement": "4/10",
           "voice": "own"
+        }
+      },
+      "held": {
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://mcclintock.house.gov/issues/government-regulation"
         }
       }
     },

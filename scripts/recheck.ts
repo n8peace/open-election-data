@@ -10,7 +10,7 @@
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { contestKey, nameKey, POSITIONS_DIR, PositionsFileSchema, type PositionsFileInput } from '../lib/ballot/positions';
+import { clearHold, contestKey, nameKey, POSITIONS_DIR, PositionsFileSchema, type PositionsFileInput } from '../lib/ballot/positions';
 import { ISSUE_IDS, issueById, NEITHER, type IssueId } from '../lib/issues';
 import { researchWithConsensus } from '../lib/research/run';
 
@@ -62,6 +62,7 @@ async function main() {
   const id = r.issue as IssueId;
   const i = issueById[id];
   const before = choice.stances?.[id];
+  const beforeHeld = choice.held?.[id];
   const res = await researchWithConsensus({
     name: choice.name,
     office: [raw.office, raw.district].filter(Boolean).join(', '),
@@ -72,23 +73,26 @@ async function main() {
   const describe = (s?: { toward: string; strength: string }) => (s ? `${s.strength} · ${s.toward}` : 'no sourced position');
 
   summary.push(`**Recheck of ${choice.name} on ${i.name}** (${res.runs} independent agents: ${res.models.join(', ')})`, '');
-  summary.push(`- Before: ${describe(before)}`);
+  summary.push(`- Before: ${beforeHeld ? 'held because the quote is no longer on the source page' : describe(before)}`);
   if (!d) {
-    summary.push('- After: the agents had no majority, so this position is now left blank rather than guessed.');
-    if (choice.stances) delete choice.stances[id];
+    summary.push(beforeHeld ? '- After: the agents had no majority, so the hold remains.' : '- After: the agents had no majority, so this position is now left blank rather than guessed.');
+    if (!beforeHeld && choice.stances) delete choice.stances[id];
   } else if (!d.stance) {
-    summary.push(`- After: no sourced position (${d.agreement} agree).`);
-    if (choice.stances) delete choice.stances[id];
+    summary.push(beforeHeld ? `- After: no sourced position (${d.agreement} agree), so the hold remains.` : `- After: no sourced position (${d.agreement} agree).`);
+    if (!beforeHeld && choice.stances) delete choice.stances[id];
   } else {
     const s = d.stance;
     const next = { toward: s.pos === 0 ? NEITHER : s.pos < 0 ? i.l : i.r, strength: (Math.abs(s.pos) === 2 ? 'strong' : 'lean') as 'lean' | 'strong', text: s.text, quote: s.quote, sourceUrl: s.sourceUrl, agreement: d.agreement, ...(s.voice ? { voice: s.voice } : {}) };
     summary.push(`- After: ${describe(next)} (${d.agreement} agree). Source: ${next.sourceUrl}`, `  > ${next.quote}`);
     choice.stances = { ...choice.stances, [id]: next };
+    clearHold(choice, id);
   }
-  const changed = JSON.stringify(before ?? null) !== JSON.stringify(choice.stances?.[id] ?? null);
+  const changed = JSON.stringify([before ?? null, beforeHeld ?? null]) !== JSON.stringify([choice.stances?.[id] ?? null, choice.held?.[id] ?? null]);
   const sameSide = (before?.toward ?? 'none') === (choice.stances?.[id]?.toward ?? 'none') && (before?.strength ?? '') === (choice.stances?.[id]?.strength ?? '');
   if (!changed || sameSide) {
-    summary.push('', 'The recheck agrees with what we had, so nothing changes. If you still think it’s wrong, reply with a link that shows it.');
+    summary.push('', choice.held?.[id]
+      ? 'The recheck did not find a source for this position, so it stays held. If you have a link that shows it, reply with it.'
+      : 'The recheck agrees with what we had, so nothing changes. If you still think it’s wrong, reply with a link that shows it.');
     return done();
   }
   PositionsFileSchema.parse(raw); // never write an invalid file

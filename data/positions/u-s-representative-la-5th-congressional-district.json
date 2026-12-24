@@ -103,15 +103,6 @@
       "name": "Michael Echols",
       "party": "Republican",
       "stances": {
-        "debt": {
-          "toward": "protecting benefits",
-          "strength": "strong",
-          "text": "He said Medicare benefits seniors have earned should be protected and the program strengthened for future generations.",
-          "quote": "Our goal should be simple: protect the benefits seniors have earned and make sure Medicare remains strong and sustainable for the long term.",
-          "sourceUrl": "https://www.michaelechols.com/issues/",
-          "agreement": "4/5",
-          "voice": "own"
-        },
         "schools": {
           "toward": "school choice",
           "strength": "lean",
@@ -121,33 +112,6 @@
           "agreement": "4/5",
           "voice": "record"
         },
-        "immigration": {
-          "toward": "stricter enforcement",
-          "strength": "strong",
-          "text": "He called for securing the border, returning people who enter illegally, and deporting immigrants who defraud taxpayers.",
-          "quote": "We must secure the border, end the policies that encourage illegal immigration, and ensure that those who enter the country illegally are returned to their home countries.",
-          "sourceUrl": "https://www.michaelechols.com/issues/",
-          "agreement": "5/5",
-          "voice": "own"
-        },
-        "guns": {
-          "toward": "fewer restrictions",
-          "strength": "strong",
-          "text": "He said he would oppose federal efforts to restrict gun ownership and defend Americans’ right to bear arms.",
-          "quote": "In Congress, I will oppose any attempt by Washington to erode this fundamental freedom and will stand firmly for the right of Americans to keep and bear arms as the Constitution intended.",
-          "sourceUrl": "https://www.michaelechols.com/issues/",
-          "agreement": "5/5",
-          "voice": "own"
-        },
-        "abortion": {
-          "toward": "restricting abortion",
-          "strength": "strong",
-          "text": "He described himself as pro-life and said he would support policies defending unborn life.",
-          "quote": "I am proudly pro-life and believe every life is a gift from God that deserves protection.",
-          "sourceUrl": "https://www.michaelechols.com/issues/",
-          "agreement": "5/5",
-          "voice": "own"
-        },
         "gender": {
           "toward": "rules based on sex at birth",
           "strength": "lean",
@@ -156,24 +120,32 @@
           "sourceUrl": "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1280179",
           "agreement": "3/5",
           "voice": "record"
+        }
+      },
+      "held": {
+        "abortion": {
+          "reason": "source-changed",
+          "sourceUrl": "https://www.michaelechols.com/issues/"
+        },
+        "debt": {
+          "reason": "source-changed",
+          "sourceUrl": "https://www.michaelechols.com/issues/"
         },
         "energy": {
-          "toward": "cheaper energy",
-          "strength": "strong",
-          "text": "He called for expanding domestic energy production and protecting Louisiana’s oil, gas, refining, and energy jobs.",
-          "quote": "By unleashing American energy, we can lower fuel costs, strengthen our economy, create high-paying jobs, and ensure the United States never again depends on hostile foreign nations for the energy we need.",
-          "sourceUrl": "https://www.michaelechols.com/issues/",
-          "agreement": "5/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://www.michaelechols.com/issues/"
+        },
+        "guns": {
+          "reason": "source-changed",
+          "sourceUrl": "https://www.michaelechols.com/issues/"
+        },
+        "immigration": {
+          "reason": "source-changed",
+          "sourceUrl": "https://www.michaelechols.com/issues/"
         },
         "voting": {
-          "toward": "tighter rules",
-          "strength": "strong",
-          "text": "He said he supports nationwide voter ID laws and proof of citizenship to register for federal elections.",
-          "quote": "I strongly support nationwide voter ID laws to ensure that only eligible citizens vote in American elections. I also support the Safeguard American Voter Eligibility (SAVE) Act, which requires proof of U.S. citizenship to register for federal elections",
-          "sourceUrl": "https://www.michaelechols.com/issues/",
-          "agreement": "5/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://www.michaelechols.com/issues/"
         }
       }
     },

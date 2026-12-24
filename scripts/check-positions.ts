@@ -78,7 +78,7 @@ async function main() {
     const file = parsed.data;
     for (const ch of file.choices) {
       const ids = Object.keys(ch.stances);
-      if (!ids.length) warn(f, `${ch.name} has no researched positions yet`);
+      if (!ids.length) warn(f, Object.keys(ch.held ?? {}).length ? `${ch.name}'s positions are held` : `${ch.name} has no researched positions yet`);
       for (const id of ids) {
         if (!file.issues.includes(id as never)) fail(f, `${ch.name}: "${id}" isn't listed in this contest's issues`);
       }

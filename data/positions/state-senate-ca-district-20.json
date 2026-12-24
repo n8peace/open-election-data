@@ -50,24 +50,16 @@
           "sourceUrl": "https://www.cde.ca.gov/Nr/ne/yr24/yr24rel37.asp",
           "agreement": "3/5",
           "voice": "reported"
+        }
+      },
+      "held": {
+        "energy": {
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/caroline-menjivar-sd-20-candidate-2026-primary-election-83027021"
         },
         "health": {
-          "toward": "public coverage",
-          "strength": "strong",
-          "text": "She defended health coverage for undocumented adults and made expanding access to health services a stated priority.",
-          "quote": "As the former Senate Health Committee Chair, I made expanding access to health services a priority. I fought to protect health access to undocumented adults because I know we have so many mixed-status families, and often the burden to financially support a family land on the documented kid.",
-          "sourceUrl": "https://us.headtopics.com/news/caroline-menjivar-sd-20-candidate-2026-primary-election-83027021",
-          "agreement": "4/5",
-          "voice": "own"
-        },
-        "energy": {
-          "toward": "faster emissions cuts",
-          "strength": "strong",
-          "text": "She called for a faster transition away from oil while pairing it with green jobs and economic protections.",
-          "quote": "The truth is, we are moving away from oil because it’s harmful and outdated, and the faster we transition, the less leverage this industry has over our policy decisions.",
-          "sourceUrl": "https://us.headtopics.com/news/caroline-menjivar-sd-20-candidate-2026-primary-election-83027021",
-          "agreement": "3/5",
-          "voice": "own"
+          "reason": "source-changed",
+          "sourceUrl": "https://us.headtopics.com/news/caroline-menjivar-sd-20-candidate-2026-primary-election-83027021"
         }
       }
     },

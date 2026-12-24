@@ -134,6 +134,50 @@
                 "sourceUrl"
               ]
             }
+          },
+          "held": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "tax",
+                "wages",
+                "trade",
+                "debt",
+                "housing",
+                "schools",
+                "transit",
+                "safety",
+                "sentencing",
+                "immigration",
+                "guns",
+                "abortion",
+                "gender",
+                "cannabis",
+                "health",
+                "energy",
+                "voting",
+                "judicial"
+              ]
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "const": "source-changed"
+                },
+                "sourceUrl": {
+                  "type": "string",
+                  "pattern": "^https?:\\/\\/"
+                }
+              },
+              "required": [
+                "reason",
+                "sourceUrl"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [

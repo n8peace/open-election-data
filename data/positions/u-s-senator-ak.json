@@ -186,15 +186,6 @@
       "name": "Daniel J. Sullivan Jr.",
       "party": "Republican",
       "stances": {
-        "tax": {
-          "toward": "lower taxes",
-          "strength": "lean",
-          "text": "Sullivan's campaign touts his role in passing the 2017 Republican tax cuts as a signature accomplishment.",
-          "quote": "passing the biggest tax cut in American history",
-          "sourceUrl": "https://dansullivanforalaska.com/",
-          "agreement": "8/9",
-          "voice": "reported"
-        },
         "voting": {
           "toward": "easier voting",
           "strength": "lean",
@@ -203,6 +194,12 @@
           "sourceUrl": "https://alaskapublic.org/news/politics/elections/2026-08-03/petersburgs-dan-j-sullivan-will-be-on-the-ballot-for-u-s-senate-what-are-his-policies",
           "agreement": "6/9",
           "voice": "reported"
+        }
+      },
+      "held": {
+        "tax": {
+          "reason": "source-changed",
+          "sourceUrl": "https://dansullivanforalaska.com/"
         }
       }
     }
