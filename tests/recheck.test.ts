@@ -10,15 +10,23 @@ const runAgent = vi.fn();
 vi.mock('../lib/research/agent', () => ({ runAgent: (o: unknown) => runAgent(o), modelFor: () => 'stand-in' }));
 import { PositionsFileSchema, withoutHeldPositions } from '../lib/ballot/positions';
 import { recheck } from '../scripts/recheck';
-import { queue, sweep, type Issue } from '../scripts/recheck-queue';
+import { alert, needsPerson, queue, sweep, type Issue } from '../scripts/recheck-queue';
 
 // --- stand-in GitHub ---
-type Fake = Issue & { comments: string[]; assignees: string[] };
+type Fake = Issue & { comments: string[] };
 let issues: Map<number, Fake>;
 let dispatched: number;
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
+let pings: { url: string; method: string; body?: string }[];
+let spookyDown: boolean;
+const PING = 'https://spooky.invalid/ping';
 async function fakeFetch(input: string | URL | Request, init: RequestInit = {}) {
   const url = new URL(String(input));
+  if (url.hostname === 'spooky.invalid') {
+    if (spookyDown) throw new TypeError(`fetch failed: ${url}`);
+    pings.push({ url: url.href, method: init.method ?? 'GET', ...(init.body ? { body: String(init.body) } : {}) });
+    return json({ ok: true });
+  }
   const route = url.pathname.replace('/repos/n8peace/open-election-data', '');
   const method = init.method ?? 'GET';
   const body = init.body ? JSON.parse(String(init.body)) : {};
@@ -29,7 +37,6 @@ async function fakeFetch(input: string | URL | Request, init: RequestInit = {}) 
   const issue = issues.get(Number(n))!;
   if (!rest && method === 'PATCH') issue.state = body.state;
   else if (rest === 'comments') issue.comments.push(body.body);
-  else if (rest === 'assignees') issue.assignees.push(...body.assignees);
   else if (rest === 'labels') issue.labels.push(...body.labels.map((name: string) => ({ name })));
   else if (rest.startsWith('labels/')) issue.labels = issue.labels.filter((l) => l.name !== rest.slice('labels/'.length));
   return json(issue);
@@ -37,7 +44,7 @@ async function fakeFetch(input: string | URL | Request, init: RequestInit = {}) 
 
 function file(number: number, report: object, labels = ['claim-report']) {
   const body = `A voter reported a problem.\n\n> words\n\n\`\`\`json plainballot-report\n${JSON.stringify(report)}\n\`\`\``;
-  issues.set(number, { number, title: 'Report: something', body, state: 'open', labels: labels.map((name) => ({ name })), comments: [], assignees: [] });
+  issues.set(number, { number, title: 'Report: something', body, state: 'open', labels: labels.map((name) => ({ name })), comments: [] });
 }
 const names = (n: number) => issues.get(n)!.labels.map((l) => l.name).sort();
 
@@ -68,6 +75,9 @@ const commits = () => Number(git(origin, 'rev-list', '--count', 'main'));
 beforeEach(async () => {
   issues = new Map();
   dispatched = 0;
+  pings = [];
+  spookyDown = false;
+  vi.stubEnv('SPOOKY_PING_REPORTS', PING);
   runAgent.mockReset();
   vi.stubGlobal('fetch', fakeFetch);
   vi.stubEnv('GITHUB_API_URL', 'https://github.invalid');
@@ -96,6 +106,7 @@ async function workflow() {
   const listed = await queue();
   for (const n of listed) await recheck(n, { root: checkout(), publish: true }).catch(() => undefined);
   await sweep(listed);
+  await alert();
   return listed;
 }
 
@@ -106,17 +117,17 @@ function expectForPerson(n: number, why: string) {
   const issue = issues.get(n)!;
   expect(issue.state).toBe('open');
   expect(names(n)).toEqual(['claim-report', 'needs-person']);
-  expect(issue.assignees).toEqual(['n8peace']);
   expect(issue.comments).toHaveLength(1);
   expect(issue.comments[0]).toContain(why);
-  expect(issue.comments[0]).toContain('@n8peace: this report needs a person. It stays open.');
+  expect(issue.comments[0]).toContain('This report needs a person. It stays open.');
+  expect(issue.comments[0]).not.toContain('@');
 }
 function expectClosed(n: number, why: string) {
   expect(issues.get(n)!.state).toBe('closed');
   expect(names(n)).toEqual(['claim-report', 'rechecked']);
   expect(issues.get(n)!.comments).toHaveLength(1);
   expect(issues.get(n)!.comments[0]).toContain(why);
-  expect(issues.get(n)!.comments[0]).not.toContain('@n8peace');
+  expect(issues.get(n)!.comments[0]).not.toContain('@');
 }
 const expectUntouched = () => { expect(commits()).toBe(1); expect(choice().stances.abortion).toEqual(old); expect(choice().held).toBeUndefined(); };
 function expectHeld(reason: string) {
@@ -273,5 +284,57 @@ describe('the line', () => {
     expect(await workflow()).toEqual([2]);
     expectForPerson(1, 'The automatic recheck did not finish.');
     expectForPerson(2, 'something other than one position');
+  });
+});
+
+describe('the alert', () => {
+  const failing = (n: number) => ({ url: `${PING}?status=fail`, method: 'POST', body: `Reports waiting for a person: ${n}` });
+  const ok = { url: PING, method: 'GET' };
+
+  it('fails while reports wait, sends only the number, and recovers when none do', async () => {
+    file(1, { ...report, issue: 'other' });
+    file(2, { ...report, issue: 'roster' });
+    await workflow();
+    expect(pings).toEqual([failing(2)]);
+    await workflow(); // the scheduled run, nothing new: still failing
+    expect(pings[1]).toEqual(failing(2));
+    issues.get(1)!.state = 'closed';
+    issues.get(2)!.state = 'closed';
+    await workflow();
+    expect(pings[2]).toEqual(ok);
+  });
+
+  it('a settled report reports ok', async () => {
+    file(1, report);
+    agentsSay(found(-2));
+    await workflow();
+    expect(pings).toEqual([ok]);
+  });
+
+  it.each([
+    ['is down', () => { spookyDown = true; }],
+    ['has no link set', () => { vi.stubEnv('SPOOKY_PING_REPORTS', ''); }],
+  ])('when Spooky %s, reports are handled the same and the link is not logged', async (_, broken) => {
+    broken();
+    file(1, { ...report, issue: 'other' });
+    file(2, report);
+    agentsSay(found(-2));
+    await expect(workflow()).resolves.toEqual([1, 2]);
+    expectForPerson(1, 'something other than one position');
+    expectClosed(2, 'The recheck agrees');
+    expect(pings).toEqual([]);
+    expect(vi.mocked(console.log).mock.calls.join('\n')).not.toContain('spooky.invalid');
+  });
+
+  it('no comment we write can mention anyone', async () => {
+    file(1, report);
+    await needsPerson(1, '@someone and @org/team said so');
+    file(2, { ...report, candidate: '@someone' });
+    file(3, { ...report, sourceUrl: 'https://example.org/@someone' });
+    agentsSay({ abortion: { ...found(2).abortion, quote: 'a quote by @someone about abortion', sourceUrl: 'https://example.org/@someone' } });
+    await workflow();
+    const written = [...issues.values()].flatMap((i) => i.comments);
+    expect(written.length).toBeGreaterThanOrEqual(3);
+    for (const c of written) expect(c).not.toContain('@');
   });
 });
