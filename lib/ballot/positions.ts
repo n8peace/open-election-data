@@ -35,10 +35,16 @@ const StancesSchema = z.partialRecord(z.enum(ISSUE_IDS), StanceSchema).transform
   return out;
 });
 
-// A position taken down because its quote left its source page. No side, claim or quote.
+// A position that is not shown or scored while it is in doubt. "source-changed": its quote left its
+// source page. "agents-disagreed" and "no-source-found": a recheck could not confirm it. `position`
+// keeps what we had, so nothing is lost until a person or a new confirmed source settles it. The
+// published API leaves `position` out (scripts/build-api.ts).
+export const HOLD_REASONS = ['source-changed', 'agents-disagreed', 'no-source-found'] as const;
+export type HoldReason = (typeof HOLD_REASONS)[number];
 const HeldSchema = z.strictObject({
-  reason: z.literal('source-changed'),
+  reason: z.enum(HOLD_REASONS),
   sourceUrl: z.url({ protocol: /^https?$/ }).regex(/^https?:\/\//),
+  position: StanceSchema.optional(),
 });
 
 export const PositionsFileSchema = z.object({
@@ -88,6 +94,14 @@ export function clearHold(choice: { held?: Partial<Record<IssueId, unknown>> }, 
   if (!choice.held) return;
   delete choice.held[id];
   if (!Object.keys(choice.held).length) delete choice.held;
+}
+
+/** The published copy of a contest: a hold says why and where, never what the position was. */
+export function withoutHeldPositions(file: PositionsFileInput): PositionsFileInput {
+  return {
+    ...file,
+    choices: file.choices.map((c) => (c.held ? { ...c, held: Object.fromEntries(Object.entries(c.held).map(([id, h]) => [id, { reason: h!.reason, sourceUrl: h!.sourceUrl }])) } : c)),
+  };
 }
 
 /** Loads all research files keyed by file name. */

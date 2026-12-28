@@ -12,7 +12,7 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ISSUES } from '../lib/issues';
-import { loadPositions } from '../lib/ballot/positions';
+import { loadPositions, withoutHeldPositions } from '../lib/ballot/positions';
 import { levelFor } from '../lib/research/divisions';
 
 const OUT = 'dist';
@@ -32,7 +32,7 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   const files = await loadPositions();
   const generatedAt = new Date().toISOString();
-  const contests = [...files].map(([id, f]) => ({ id, level: f.kind === 'measure' ? 'measures' : levelFor(f.office), ...f }));
+  const contests = [...files].map(([id, f]) => ({ id, level: f.kind === 'measure' ? 'measures' : levelFor(f.office), ...withoutHeldPositions(f) }));
 
   const byDivision = new Map<string, typeof contests>();
   for (const c of contests) if (c.division) byDivision.set(c.division, [...(byDivision.get(c.division) ?? []), c]);

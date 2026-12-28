@@ -21,7 +21,7 @@ async function main() {
       for (const [id, s] of Object.entries<{ toward: string; strength: string; text: string; quote: string; sourceUrl: string; voice?: string }>(c.stances)) {
         body += `<tr><td class="i">${esc(issueById[id as IssueId].name)}<br><b>${esc(s.strength)}: ${esc(s.toward)}</b></td><td>${esc(s.text)}<blockquote>“${esc(s.quote)}”</blockquote><a href="${esc(s.sourceUrl)}" target="_blank">${esc(new URL(s.sourceUrl).hostname)}</a> · Voice: ${esc(s.voice ?? 'unresolved')}</td><td class="c"><label><input type="checkbox"> OK</label></td></tr>`;
       }
-      body += `</table>${blank.length ? `<p class="blank">No sourced position: ${blank.map(esc).join(', ')}</p>` : ''}${held.length ? `<p class="blank">Held (quote no longer on source page): ${held.map(esc).join(', ')}</p>` : ''}`;
+      body += `</table>${blank.length ? `<p class="blank">No sourced position: ${blank.map(esc).join(', ')}</p>` : ''}${held.length ? `<p class="blank">On hold, not shown to voters: ${held.map(esc).join(', ')}</p>` : ''}`;
     }
   }
   const html = `<!doctype html><meta charset="utf-8"><title>Research review</title><style>
