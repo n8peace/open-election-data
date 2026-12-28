@@ -1,31 +1,58 @@
 name: Recheck a reported claim
-# Runs when an issue gets the "claim-report" label. The site's report form adds it;
-# only maintainers can add labels by hand, so strangers can't trigger paid runs.
+# Works the line of open "claim-report" issues, one at a time (scripts/recheck-queue.ts). The site's
+# report form adds that label; only maintainers can add labels by hand, so strangers can't start a
+# paid recheck. The line is the issues themselves, so a canceled or crashed run loses nothing: the
+# next report, or the schedule, picks it up.
 on:
   issues:
-    types: [labeled]
+    types: [opened, labeled]
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
   issues: write
+  actions: write # to start publish.yml after a push
 
 concurrency:
-  group: recheck
+  # One run at a time. Label events we ignore get their own group, so they can't displace a waiting run.
+  group: ${{ (github.event_name != 'issues' || github.event.action == 'opened' || github.event.label.name == 'claim-report') && 'recheck' || format('recheck-ignored-{0}', github.run_id) }}
   cancel-in-progress: false
 
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 jobs:
-  recheck:
-    if: github.event.label.name == 'claim-report'
+  queue:
+    if: github.event_name != 'issues' || github.event.action == 'opened' || github.event.label.name == 'claim-report'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      ISSUE: ${{ github.event.issue.number }}
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+    timeout-minutes: 10
+    outputs:
+      issues: ${{ steps.line.outputs.issues }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: line
+        run: node scripts/recheck-queue.ts queue
+
+  recheck:
+    needs: queue
+    if: needs.queue.outputs.issues != '[]'
+    runs-on: ubuntu-latest
+    # Each report has its own runner and time limit, so one that hangs doesn't take the others with it.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        issue: ${{ fromJSON(needs.queue.outputs.issues) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # includes what the report before this one pushed
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -33,17 +60,22 @@ jobs:
       - run: npm ci
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Recheck with independent agents
-        run: npm run recheck -- "$ISSUE"
-      - name: Publish the correction if anything changed
-        run: |
-          if ! git diff --quiet -- data/positions; then
-            git config user.name "plainballot-bot"
-            git config user.email "plainballot-bot@users.noreply.github.com"
-            git add data/positions
-            git commit -m "Recheck #$ISSUE: correction from independent agents"
-            git push origin HEAD:main
-            printf '\nThe correction is saved and goes live with the next data update.\n' >> recheck-summary.md
-          fi
-          gh issue comment "$ISSUE" --body-file recheck-summary.md
-          gh issue edit "$ISSUE" --add-label rechecked
-          gh issue close "$ISSUE"
+        env:
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+        run: npm run recheck -- "${{ matrix.issue }}" --publish
+
+  unfinished:
+    needs: [queue, recheck]
+    # Runs after a failure, timeout, or cancel too.
+    if: always() && needs.queue.result == 'success' && needs.queue.outputs.issues != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Send anything unfinished to a person
+        env:
+          LISTED: ${{ needs.queue.outputs.issues }}
+        run: node scripts/recheck-queue.ts sweep

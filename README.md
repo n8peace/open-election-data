@@ -66,7 +66,7 @@ Taxes & services, wages & workers, trade & tariffs, debt & retirement, housing, 
 
 In the data, `stances` holds a candidate's positions, `toward` is the side they lean to, `strength` is `lean` or `strong`, and `agreement` is how many research agents agreed.
 
-`held` lists issues where we had a position, but its quote is no longer on the page we cited. Each entry has a `reason` (always `source-changed`) and the old `sourceUrl`. It means we are looking for a current source. It does not mean the candidate has no position.
+`held` lists issues where we had a position that is under review, so it is not shown. Each entry has a `reason` and the old `sourceUrl`. The reasons are `source-changed` (the quote is no longer on the page we cited), `agents-disagreed` (a recheck did not agree), and `no-source-found` (a recheck found no source). A hold does not mean the candidate has no position. In `data/positions`, a hold from a recheck also keeps the old `position`. To restore it, a maintainer moves it back to `stances` and deletes the hold.
 
 ## How it's researched
 
@@ -76,7 +76,7 @@ In the data, `stances` holds a candidate's positions, `toward` is the side they 
 - **Never from party.** Positions come only from what a candidate said or did, never from their party, endorsements or what similar candidates believe.
 - **Measures** are read from their official text: three models vote on which side a Yes vote moves each issue, and a No vote gets the opposite side.
 - **Checked for bias.** Tests require that both sides of every issue are treated the same. A second check, where three models from different companies review pull requests for loaded wording and one-sided logic, ran until November 2026. It's paused, because GitHub now blocks the way it was started.
-- **Corrections are public.** Anyone can report a claim; fresh agents recheck it, and the fix is published here.
+- **Corrections are public.** Anyone can report a claim. Fresh agents recheck a reported position, and a sourced correction they agree on is published here. Anything they can't settle stays open for a person.
 
 The issue wording is in [lib/issues.ts](lib/issues.ts) and the agreement rules are in [lib/research/consensus.ts](lib/research/consensus.ts).
 

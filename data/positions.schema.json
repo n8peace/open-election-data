@@ -165,11 +165,62 @@
               "properties": {
                 "reason": {
                   "type": "string",
-                  "const": "source-changed"
+                  "enum": [
+                    "source-changed",
+                    "agents-disagreed",
+                    "no-source-found"
+                  ]
                 },
                 "sourceUrl": {
                   "type": "string",
                   "pattern": "^https?:\\/\\/"
+                },
+                "position": {
+                  "type": "object",
+                  "properties": {
+                    "toward": {
+                      "type": "string"
+                    },
+                    "strength": {
+                      "type": "string",
+                      "enum": [
+                        "lean",
+                        "strong"
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 10,
+                      "maxLength": 240
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 12
+                    },
+                    "sourceUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "voice": {
+                      "type": "string",
+                      "enum": [
+                        "own",
+                        "record",
+                        "reported"
+                      ]
+                    },
+                    "agreement": {
+                      "type": "string",
+                      "pattern": "^\\d+\\/\\d+$"
+                    }
+                  },
+                  "required": [
+                    "toward",
+                    "strength",
+                    "text",
+                    "quote",
+                    "sourceUrl"
+                  ]
                 }
               },
               "required": [
