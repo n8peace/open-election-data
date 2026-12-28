@@ -11,9 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: write
-  actions: write # to start publish.yml after a push
+  contents: read # each job asks for what it needs beyond this
 
 concurrency:
   # One run at a time. Label events we ignore get their own group, so they can't displace a waiting run.
@@ -28,6 +26,9 @@ jobs:
     if: github.event_name != 'issues' || github.event.action == 'opened' || github.event.label.name == 'claim-report'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
     outputs:
       issues: ${{ steps.line.outputs.issues }}
     steps:
@@ -44,6 +45,10 @@ jobs:
     runs-on: ubuntu-latest
     # Each report has its own runner and time limit, so one that hangs doesn't take the others with it.
     timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+      actions: write # to start publish.yml after a push
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -70,6 +75,9 @@ jobs:
     if: always() && needs.queue.result == 'success' && needs.queue.outputs.issues != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -79,3 +87,22 @@ jobs:
         env:
           LISTED: ${{ needs.queue.outputs.issues }}
         run: node scripts/recheck-queue.ts sweep
+
+  alert:
+    needs: [queue, recheck, unfinished]
+    # Last, so it counts what this run left behind. Skipped only for the label events we ignore.
+    if: always() && needs.queue.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tell Spooky how many reports wait for a person
+        env:
+          SPOOKY_PING_REPORTS: ${{ secrets.SPOOKY_PING_REPORTS }}
+        run: node scripts/recheck-queue.ts alert

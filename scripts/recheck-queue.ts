@@ -4,14 +4,13 @@
 //
 //   node scripts/recheck-queue.ts queue   # prints the waiting issue numbers
 //   node scripts/recheck-queue.ts sweep   # flags any of $LISTED that a run did not finish
+//   node scripts/recheck-queue.ts alert   # tells Spooky how many reports wait for a person
 
 import { appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const REPO = process.env.GITHUB_REPOSITORY || 'n8peace/open-election-data';
-/** Told about every report that needs a person: assigned and mentioned. */
-const OWNER = REPO.split('/')[0];
 export const REPORT = 'claim-report';
 export const NEEDS_PERSON = 'needs-person';
 export const RUNNING = 'rechecking';
@@ -39,17 +38,16 @@ const addLabel = async (n: number, name: string, color: string) => {
   await github('POST', `/issues/${n}/labels`, { labels: [name] });
 };
 const dropLabel = (n: number, name: string) => github('DELETE', `/issues/${n}/labels/${name}`, undefined, [404]);
-const comment = (n: number, body: string) => github('POST', `/issues/${n}/comments`, { body });
+// Nothing we write may ping anyone on GitHub.
+const comment = (n: number, body: string) => github('POST', `/issues/${n}/comments`, { body: body.replace(/@/g, '(at)') });
 
 export const markRunning = (n: number) => addLabel(n, RUNNING, 'C5DEF5');
 
-/** Leaves the issue open, marked, and assigned, and says why. */
+/** Leaves the issue open and marked, and says why. The alert is sent by alert(). */
 export async function needsPerson(n: number, why: string): Promise<void> {
-  // The comment goes first: it is the alert.
-  await comment(n, `${why}\n\n@${OWNER}: this report needs a person. It stays open.`);
+  await comment(n, `${why}\n\nThis report needs a person. It stays open.`);
   await addLabel(n, NEEDS_PERSON, 'B60205');
   await dropLabel(n, RUNNING);
-  await github('POST', `/issues/${n}/assignees`, { assignees: [OWNER] }).catch((e: Error) => console.error(e.message));
 }
 
 /** The recheck settled it: comment, mark, and close. */
@@ -94,8 +92,28 @@ export async function sweep(listed: number[]): Promise<void> {
   }
 }
 
+/**
+ * Spooky's check reads "failed" while any report waits for a person, and recovers when none does.
+ * Only the number is sent. A problem here is logged and dropped: reports are already marked, and a
+ * check that stops hearing from us raises its own alarm. The link is a secret, so never log it.
+ */
+export async function alert(): Promise<void> {
+  try {
+    const n = (await openIssues()).filter((i) => has(i, NEEDS_PERSON)).length;
+    const said = `Reports waiting for a person: ${n}`;
+    console.log(said);
+    const link = process.env.SPOOKY_PING_REPORTS;
+    if (!link) return console.log('::warning::SPOOKY_PING_REPORTS is not set, so no alert was sent.');
+    const res = await fetch(n ? `${link}?status=fail` : link, { ...(n ? { method: 'POST', body: said } : {}), signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) console.log(`::warning::Spooky returned ${res.status}.`);
+  } catch {
+    console.log('::warning::The alert was not sent. The next run tries again.');
+  }
+}
+
 async function main() {
   if (process.argv[2] === 'sweep') return sweep(JSON.parse(process.env.LISTED || '[]'));
+  if (process.argv[2] === 'alert') return alert();
   const line = `issues=${JSON.stringify(await queue())}`;
   console.log(line);
   if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, line + '\n');
