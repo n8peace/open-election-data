@@ -42,7 +42,7 @@ jobs:
             git add data/positions
             git commit -m "Recheck #$ISSUE: correction from independent agents"
             git push origin HEAD:main
-            printf '\nThe correction is live.\n' >> recheck-summary.md
+            printf '\nThe correction is saved and goes live with the next data update.\n' >> recheck-summary.md
           fi
           gh issue comment "$ISSUE" --body-file recheck-summary.md
           gh issue edit "$ISSUE" --add-label rechecked

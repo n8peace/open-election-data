@@ -37,6 +37,9 @@ export async function researchWithConsensus(
   const base = { ...opts, run: 0 };
   let runs = await runMany(0, FIRST_ROUND, base, log);
   if (runs.length < FIRST_ROUND) runs = runs.concat(await runMany(FIRST_ROUND, FIRST_ROUND - runs.length, base, log));
+  // Agents that failed are not agents that found nothing. Without a full first round there is no
+  // finding, so stop here instead of reporting "no position" and deleting what we had.
+  if (runs.length < FIRST_ROUND) throw new Error(`Only ${runs.length} of ${FIRST_ROUND} agents finished for ${opts.name}, so nothing was changed.`);
   if (needsEscalation(opts.issues, runs)) {
     // Real disagreement (opposite sides): 10 agents and a majority. Only sparse finds
     // (one agent found something, the others found nothing): 2 more agents, total 5.
